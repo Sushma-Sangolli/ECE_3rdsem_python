@@ -1,0 +1,112 @@
+"""
+What is a Function?
+A function is a block of code that performs a specific task. Functions help in organizing code, reusing code, and improving readability. It is not necessary for a function to always return a value, but many functions do.
+Syntax of a Function
+A function starts with the def keyword, followed by the function name and any parameters. Optionally, a docstring can be included to describe what the function does. The function body contains the code, and finally, a return statement may be used to return a value.
+
+def my_function():
+     '''This is a docstring.'''
+    function body
+    Return
+
+Why Do We Require Functions?
+Suppose you need to check whether a number is even or odd in multiple places in your project. Instead of copying the same code everywhere, you can write it once inside a function and reuse it.
+python Code Sample
+num = 24
+if num % 2 == 0:
+    print("The number is even")
+else:
+    print("The number is odd")
+Defining and Calling a Function
+You can encapsulate the above logic in a function and call it wherever needed.
+python Code Sample
+def even_or_odd(num):
+	if num%2==0:
+		print(“The number is even”)
+	else:
+		print(“the number is odd”)
+
+python Code Sample
+even_or_odd(24)
+
+Importance of Indentation
+Always ensure the indentation is correct in Python. If indentation is missing, you will get an error such as 'expected an indented block after the if statement.'
+
+Functions with Multiple Parameters
+Functions can accept multiple parameters of any type. For example, to add two numbers:
+python Code Sample
+def add(a, b):
+    return a + b
+
+python Code Sample
+result = add(2, 4)
+print(result)
+
+Default Parameters
+You can provide default values to function parameters. If the argument is not provided during the function call, the default value is used.
+python Code Sample
+def greet(name="guest"):
+    print(f"Hello {name}. Welcome to the Paradise.")
+
+python Code Sample
+greet("sushma")
+greet()
+ 
+Variable Length Arguments
+Functions can accept a variable number of arguments using *args for positional arguments and **kwargs for keyword arguments.
+python Code Sample
+
+def print_details(*args):
+	for numbers in args:
+		print(numbers)
+
+print_details(1,2,3,4,5,6,7,8,9,'hello','hi','sushma')
+
+
+Keyword Arguments
+Keyword arguments are provided as key-value pairs and are accessed using **kwargs.
+python Code Sample
+
+def student_info(**kwargs):
+    for key,value in kwargs.items():
+        print(f"{key}:{value}")
+
+student_info(name="sushma",age=40,cgpa="7.8")
+
+Combining Positional and Keyword Arguments
+
+You can combine both *args and **kwargs in a single function. Positional arguments must come before keyword arguments.
+
+python Code Sample
+def print_detail(*args, **kwargs):
+    print("Positional arguments:")
+    for val in args:
+        print(val)
+    print("Keyword arguments:")
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+
+python Code Sample
+print_detail(1, 2, 3, 4, 5, name="Krish", age=32)
+	
+The Return Statement
+The return statement is used to return values from a function. Functions can return single or multiple values.
+
+python Code Sample
+def multiply(a, b):
+    return a * b
+python Code Sample
+result = multiply(2, 3)
+print(result)
+
+
+Returning Multiple Values
+A function in Python can also return multiple values, which are returned as a tuple.
+python Code Sample
+def multi_return(a, b):
+    return a, b, a * b
+python Code Sample
+x, y, prod = multi_return(2, 3)
+print(x, y, prod)
+"""

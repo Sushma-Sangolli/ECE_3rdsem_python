@@ -1,0 +1,61 @@
+# Syntax for creating a class
+class ClassName:
+    """
+    Describes the purpose and functionality of the class.
+    """
+    # Class variable (shared by all objects)
+    class_variable = "This is a class-level variable"
+
+    # Constructor
+    def __init__(self, param1, param2):
+        """
+        The constructor method is called when a new instance is created.
+        'self' refers to the instance of the class.
+        Instance variables are defined using self.
+        """
+        self.instance_variable1 = param1
+        self.instance_variable2 = param2
+
+    # Instance method
+    def instance_method(self, arg1):
+        """
+        An instance method operates on an instance of the class.
+        It takes 'self' as the first argument.
+        """
+        print(f"Instance method called with arg1: {arg1}")
+        print(f"Accessing instance variable: {self.instance_variable1}")
+
+    # Class method
+    @classmethod
+    def class_method(cls, arg2):
+        """
+        A class method decorated with @classmethod.
+        It takes 'cls' (the class itself) as the first argument.
+        """
+        print(f"Class method called with arg2: {arg2}")
+        print(f"Accessing class variable: {cls.class_variable}")
+
+    # Static method
+    @staticmethod
+    def static_method(arg3):
+        """
+        A static method decorated with @staticmethod.
+        It does not take 'self' or 'cls'.
+        Acts like a normal function but belongs to the class logically.
+        """
+        print(f"Static method called with arg3: {arg3}")
+
+
+# Creating an object of the class
+my_object = ClassName("value1", "value2")
+
+# Accessing instance variables and calling instance method
+print(my_object.instance_variable1)
+my_object.instance_method("hello")
+
+# Accessing class variable and calling class method
+print(ClassName.class_variable)
+ClassName.class_method("world")
+
+# Calling static method
+ClassName.static_method("static_arg")
